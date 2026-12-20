@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const sample = (name) => JSON.parse(fs.readFileSync(path.join(root, 'samples', name), 'utf8'));
+export const goldenFile = (name) => JSON.parse(fs.readFileSync(path.join(root, 'golden', name), 'utf8'));
 export const fixture = (name) => JSON.parse(fs.readFileSync(path.join(root, 'tests', 'fixtures', name), 'utf8'));
 export const SAMPLE_FILES = fs.readdirSync(path.join(root, 'samples')).filter((f) => f.endsWith('.json') && f !== 'index.json');
 

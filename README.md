@@ -57,6 +57,8 @@ npm test           # model APIs are faked; no key needed
 5. **Learning loop**: low-confidence events collect here. **Find themes**, approve or reject each
    proposed change, then **Evolve the framework**. That makes the next draft version, which you
    approve like any other.
+6. **Evaluation**: load a golden data set and run it against any framework version, including a
+   draft, to see how far the scores are from the agreed ones.
 
 The pipeline strip at the top of the page is the architecture diagram; click any box to go to
 that step. It shows live counts (orders, draft under review, open low-confidence events, …).
@@ -147,6 +149,79 @@ for each event, the order changes it cites.
 - Scores from an older version can be **re-classified** with the new version, or **re-weighted**
   without a model call (same classification, new points).
 
+### 6. Evaluation against a golden data set
+
+The **Evaluation** tab (and `node cli/oes.mjs eval`) checks the framework against a **golden data
+set**: orders, each with the score the team agreed it should get. The file format is the same as
+Approach 1's, so existing golden sets load unchanged (`golden/sample-golden.json` is the sample,
+`golden/template.json` the empty template; its agreed scores are examples only).
+
+```json
+{ "goldenSet": "Airline disruption golden set", "tolerance": 5,
+  "cases": [{ "caseId": "B1-01", "scenarioId": "B1", "scenarioName": "Flight cancelled, rebooked next day",
+              "expectedScore": 45, "tolerance": 5, "label": "FAILURE", "notes": "why",
+              "order": { "orderId": "…", "changeGroup": [ … ] } }] }
+```
+
+A case can name a `"file"` instead of embedding `order`: upload the order files with the golden set.
+`label` is optional (an agreed score below 70 counts as a bad experience). The agreed scores and
+notes are never sent to a model.
+
+**On the page:**
+
+1. **Golden data set**: upload one, try the sample, download the template, or **Build from scored
+   orders** (starts from the orders on the Score page, with their current scores as agreed scores
+   for the team to correct). Agreed scores and tolerances can be edited in the table; **Download as
+   golden set** saves the result.
+2. **Run**: choose the framework version — the active one, an older one, or the **draft**, so you
+   can see whether a draft beats the active version *before* approving it — the runs per order
+   (for repeatability), how many orders, and parallel calls. The plan shows the number of calls,
+   tokens and the cost at list price; a run starts only after you tick the confirmation.
+   **Cancel** keeps what was scored.
+3. **Report**: a verdict (not ready / usable with care / ready), plain-language findings, the KPI
+   cards, a chart of scored against agreed score with the tolerance band, and tables by case,
+   by scenario and by framework event.
+
+| KPI | Main metric (pass / warn) | Also reported |
+|---|---|---|
+| **Golden-set agreement** | Share within tolerance (≥ 90% / ≥ 75%) and average miss (≤ 5 / ≤ 8 points) | Bias, RMSE, largest miss, band agreement, every trial within, per scenario, **event weight diagnostics** |
+| **Good / bad verdict** | Balanced accuracy at the 70 threshold (≥ 85% / ≥ 70%) | Recall, specificity, precision, confusion matrix |
+| **Discrimination** | ROC AUC, bad below good (≥ 0.9 / ≥ 0.75) | Mean gap |
+| **Repeatability** | Mean SD across runs of the same order (≤ 1.5 / ≤ 3) and share of **events** that stay the same (≥ 90% / ≥ 75%) | Identical scores, band flips, least repeatable orders |
+| **Framework coverage** | Share of events classified above the confidence threshold (≥ 90% / ≥ 75%) | No matching event, provisional orders, framework events never used |
+| **Confidence calibration** | Miss of orders with low-confidence events minus miss of the rest (≥ 0 / ≥ −2) | Correlation of confidence with error |
+| **Grounding** | Events citing real changes and real framework codes (≥ 99% / ≥ 95%) | Dropped refs, unknown codes |
+| **Change against baseline** | Mean \|Δ\| against a baseline run (graded only when the framework is the same: then it is model drift) | Change in within-tolerance and average miss, orders fixed and broken, largest moves |
+| **Operations and cost** | Failed calls (≤ 1% / ≤ 5%) | Latency, tokens, cost, cost per 1,000 orders |
+
+Thresholds and which KPIs are shown are editable under *KPI definitions and thresholds*, and
+apply to every report without re-running.
+
+**What Approach 2 adds to the evaluation:**
+
+- **Re-weight (free)**: applies another framework version's points to a run's classifications,
+  with no model calls. Change a weight in a draft, re-weight the last run, and the original run
+  becomes the baseline, so *Change against baseline* shows how many golden orders the change fixes
+  or breaks. Events that only exist in the new version need a real run.
+- **Event weight diagnostics**: for each framework event, the average error of the golden orders it
+  appears in. A consistent positive error means scores run high where it appears (its points may
+  be too lenient). Events present in almost every order are not flagged, since they cannot single
+  out a weight.
+- **Send low-confidence events to the learning loop**: after a run with the active version, its
+  low-confidence events can join the queue for theme clustering.
+
+Runs are kept in the browser (the latest 15) and can be downloaded as JSON or as a Markdown
+summary, and imported again.
+
+**From the command line** (runs are saved in `workspace/runs/`):
+
+```bash
+node cli/oes.mjs eval golden/sample-golden.json --trials 2              # plan and cost only
+node cli/oes.mjs eval golden/sample-golden.json --trials 2 --yes        # run it
+node cli/oes.mjs eval golden/sample-golden.json --framework draft --yes --baseline workspace/runs/RUN-….json
+node cli/oes.mjs eval --run workspace/runs/RUN-….json --reweight draft  # new weights, no model calls
+```
+
 ---
 
 ## Models
@@ -200,10 +275,13 @@ Other providers: `--provider openai --model <id>` with `OPENAI_API_KEY`, and so 
 | `js/classifier.js` | Classification LLM, validation of its answer, scoring, re-weighting |
 | `js/learning.js` | Low-confidence queue, theme clustering (model and offline), framework evolution |
 | `js/workflow.js` | The whole workflow as state steps, shared by the web app and the CLI |
+| `js/evaluation.js` | Golden sets, evaluation runs, re-weighting, KPIs and findings |
+| `js/eval-view.js` | The Evaluation tab |
 | `js/app.js`, `index.html`, `css/` | Web app |
 | `js/llm.js`, `js/privacy.js`, `js/model-picker.js`, `js/orders.js` | Providers, redaction, model picker, order helpers (from Approach 1) |
 | `cli/oes.mjs`, `cli/serve.mjs` | CLI and local static server |
 | `samples/` | Five sample order histories |
+| `golden/` | Sample golden set and the empty template |
 | `tests/` | Unit and end-to-end tests with a fake model API |
 
 ## Hosting on GitHub Pages

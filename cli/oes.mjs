@@ -13,6 +13,10 @@
 //   node cli/oes.mjs review <themeId> approve|reject [--note "…"]
 //   node cli/oes.mjs evolve
 //   node cli/oes.mjs export [file]      import <file>      new-draft      discard
+//   node cli/oes.mjs eval golden/sample-golden.json [order files…] [--framework active|draft|<n>]
+//                    [--trials 2] [--baseline <run.json>] [--yes]       (without --yes: plan and cost only)
+//   node cli/oes.mjs eval --run <run.json> [--baseline <run.json>]      report an earlier run
+//   node cli/oes.mjs eval --run <run.json> --reweight draft|<n>         new weights, no model calls
 //
 // Model options: --provider anthropic|openai|… --model <id> --effort low|…|max --base-url <url>
 // Per role: --discovery-model, --classifier-model, --cluster-model. Keys come from the provider's
@@ -25,6 +29,7 @@ import { orderFormatProblem } from '../js/orders.js';
 import { describeDiff, diffFrameworks, frameworkForPrompt } from '../js/framework.js';
 import { openItems } from '../js/learning.js';
 import * as wf from '../js/workflow.js';
+import { parseGolden, estimateRun, runEvaluation, reweightRun, computeReport, KPI_DEFS, DEFAULT_THRESHOLDS, VERDICTS } from '../js/evaluation.js';
 
 const argv = process.argv.slice(2);
 const flags = {};
@@ -184,9 +189,62 @@ async function main() {
       console.log('\nNext: show --draft, refine if needed, then approve.');
       break;
     }
+    case 'eval': {
+      const pickFramework = (key) => (key === 'draft' ? s.draft : key && key !== 'active' ? s.frameworks.find((f) => f.version === Number(key)) : wf.active(s));
+      const runsDir = path.join(wsDir, 'runs');
+      const saveRun = (run) => { fs.mkdirSync(runsDir, { recursive: true }); const f = path.join(runsDir, `${run.id}.json`); fs.writeFileSync(f, JSON.stringify(run)); return f; };
+      const baseline = typeof flags.baseline === 'string' ? JSON.parse(fs.readFileSync(flags.baseline, 'utf8')) : null;
+      let run;
+      if (typeof flags.run === 'string') {
+        run = JSON.parse(fs.readFileSync(flags.run, 'utf8'));
+        if (flags.reweight) {
+          const fw = pickFramework(String(flags.reweight)) || die(`No framework ${flags.reweight}.`);
+          const rw = reweightRun(run, fw);
+          console.log(`Re-weighted with v${fw.version} (${fw.status}), no model calls. Saved ${saveRun(rw)}`);
+          printReport(rw, baseline || run);
+          break;
+        }
+        printReport(run, baseline);
+        break;
+      }
+      const [goldenFile, ...orderFiles] = pos;
+      if (!goldenFile) die('Give a golden set JSON file.');
+      const files = new Map(orderFiles.map((f) => [path.basename(f), JSON.parse(fs.readFileSync(f, 'utf8'))]));
+      const dir = path.dirname(goldenFile);
+      const doc = JSON.parse(fs.readFileSync(goldenFile, 'utf8'));
+      for (const c of doc.cases || []) if (c.file && !files.has(path.basename(c.file)) && fs.existsSync(path.join(dir, c.file))) files.set(path.basename(c.file), JSON.parse(fs.readFileSync(path.join(dir, c.file), 'utf8')));
+      const golden = parseGolden(doc, { files, fileName: goldenFile });
+      for (const e of golden.errors) console.warn(`Skipped: ${e}`);
+      if (!golden.cases.length) die('No usable golden cases.');
+      const fw = pickFramework(flags.framework ? String(flags.framework) : 'active') || die('No such framework version. Approve one, or use --framework draft.');
+      const settings = settingsFor('classifier');
+      const trials = Number(flags.trials || 1);
+      const est = estimateRun(fw, golden.cases, { trials, model: settings.model });
+      console.log(`Golden set ${golden.name}: ${golden.cases.length} cases · framework v${fw.version} (${fw.status}) · ${engineLabel(settings)} · ${trials} trial(s)`);
+      console.log(`Plan: ${est.calls} calls, ~${est.inputTokens.toLocaleString()} input / ${est.outputTokens.toLocaleString()} output tokens${est.usd != null ? `, ~$${est.usd} at list price` : ''}.`);
+      if (!flags.yes) { console.log('Add --yes to run it.'); break; }
+      ({ run } = await runEvaluation(settings, fw, golden, { trials, concurrency: Number(flags.parallel || 2), onProgress: ({ done, total }) => process.stdout.write(`\r${done}/${total}`) }));
+      console.log(`\nSaved ${saveRun(run)}`);
+      printReport(run, baseline);
+      break;
+    }
     default:
       console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
   }
+}
+
+function printReport(run, baseline) {
+  const rep = computeReport(run, { baseline });
+  console.log(`\n${run.name}\nVerdict: ${VERDICTS[rep.verdict]}\n`);
+  for (const d of KPI_DEFS) {
+    const k = rep.kpis[d.id];
+    const t = DEFAULT_THRESHOLDS[d.id];
+    console.log(`  ${k.status.toUpperCase().padEnd(5)} ${d.name.padEnd(28)} ${t.metric} = ${k.metrics[t.metric] ?? '—'}${t.also ? `, ${t.also.metric} = ${k.metrics[t.also.metric] ?? '—'}` : ''}`);
+  }
+  console.log('\nFindings:');
+  for (const f of rep.findings) console.log(`  [${f.kind}] ${f.text}`);
+  console.log('\nCases:');
+  for (const r of rep.rows) console.log(`  ${r.caseId.padEnd(16)} agreed ${String(r.expectedScore).padStart(3)}  scored ${String(r.score ?? '—').padStart(5)}  ${r.within == null ? '' : r.within ? 'within' : `off ${r.diff > 0 ? '+' : ''}${r.diff}`}`);
 }
 
 main().catch((e) => die(e.message));

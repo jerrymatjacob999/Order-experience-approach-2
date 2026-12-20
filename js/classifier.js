@@ -51,10 +51,11 @@ export function validateObservations(framework, digest, raw) {
  * Classify and score one order history against an approved framework.
  * @returns {{ orderId, scoredAt, frameworkVersion, engine, model, orderSummary, digest, ...scoreObservations }}
  */
-export async function classifyOrder(settings, framework, history, { fetchImpl } = {}) {
+export async function classifyOrder(settings, framework, history, { fetchImpl, allowDraft = false } = {}) {
   const problem = orderFormatProblem(history);
   if (problem) throw new Error(`This order cannot be read: ${problem}`);
-  if (!framework || framework.status !== 'approved') throw new Error('Approve a framework before scoring orders.');
+  // only the evaluation classifies with a draft or an older version (to compare versions)
+  if (!framework || (framework.status !== 'approved' && !allowDraft)) throw new Error('Approve a framework before scoring orders.');
   const digest = digestOrder(history);
   const { redact, placeholders } = makeRedactor(history);
   const redacted = redact(digest);

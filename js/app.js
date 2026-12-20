@@ -10,6 +10,7 @@ import { restoreNames } from './classifier.js';
 import { openItems } from './learning.js';
 import { MAX_DISCOVERY_ORDERS } from './discovery.js';
 import * as wf from './workflow.js';
+import { createEvalView } from './eval-view.js';
 
 // ------------------------------------------------------------------ persistence
 
@@ -436,12 +437,25 @@ function renderLearning() {
 
 // ------------------------------------------------------------------ render
 
+const TABS = [['discover', 'Discovery'], ['framework', 'Framework'], ['score', 'Score'], ['learning', 'Learning loop'], ['evaluate', 'Evaluation']];
+
 function render() {
-  for (const v of ['discover', 'framework', 'score', 'learning']) $(`view-${v}`).hidden = v !== view;
+  for (const [v] of TABS) $(`view-${v}`).hidden = v !== view;
+  $('tabs').innerHTML = TABS.map(([v, label]) => `<button class="tab ${v === view ? 'current' : ''}" data-action="goto" data-view="${v}" ${v === view ? 'aria-current="page"' : ''}>${label}</button>`).join('');
   renderPipeline();
   renderBanner();
-  ({ discover: renderDiscover, framework: renderFramework, score: renderScore, learning: renderLearning })[view]();
+  ({ discover: renderDiscover, framework: renderFramework, score: renderScore, learning: renderLearning, evaluate: () => evalView.render($('view-evaluate')) })[view]();
 }
+
+const evalView = createEvalView({
+  esc, read, write, toast, download, readFiles, render,
+  getState: () => state,
+  commit: (next) => commit(next),
+  active: () => wf.active(state),
+  settingsFor, ready: (role) => ready(role),
+  scoreEntries: () => scoreEntries(),
+  setBusy: (label) => { busy = label; renderBusy(); },
+});
 
 // ------------------------------------------------------------------ loading orders and frameworks
 
@@ -594,10 +608,12 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || el.disabled) return;
   if (el.tagName === 'BUTTON' && el.closest('form')) e.preventDefault();
-  actions[el.dataset.action]?.(el);
+  (actions[el.dataset.action] || evalView.actions[el.dataset.action])?.(el);
 });
+document.addEventListener('mouseover', (e) => { if (view === 'evaluate') evalView.onHover(e); });
 document.addEventListener('change', (e) => {
-  if (e.target.id === 'queue-filter') { queueFilter = e.target.value; render(); }
+  if (e.target.id === 'queue-filter') { queueFilter = e.target.value; render(); return; }
+  if (view === 'evaluate' && evalView.onChange(e)) render();
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'feedback') feedbackText = e.target.value;
@@ -619,7 +635,8 @@ document.addEventListener('drop', (e) => {
   if (!d) return;
   e.preventDefault();
   d.classList.remove('over');
-  handleFiles([...e.dataTransfer.files], d.dataset.drop);
+  if (d.dataset.drop === 'golden') evalView.dropGolden([...e.dataTransfer.files]);
+  else handleFiles([...e.dataTransfer.files], d.dataset.drop);
 });
 
 // ------------------------------------------------------------------ settings dialog

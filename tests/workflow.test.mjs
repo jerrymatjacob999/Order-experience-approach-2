@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as wf from '../js/workflow.js';
-import { sample, fixture, fakeAnthropic, SETTINGS, SAMPLE_FILES } from './helpers.mjs';
+import { sample, fixture, fakeAnthropic, SETTINGS, SAMPLE_FILES, goldenFile } from './helpers.mjs';
+import { runEvaluation, parseGolden } from '../js/evaluation.js';
+import { normalizeFramework } from '../js/framework.js';
 
 test('discover → refine → approve → score → cluster → review → evolve → approve', async () => {
   const revised = fixture('framework-raw.json');
@@ -70,4 +72,22 @@ test('CLI: import, approve, show, export and offline clustering need no model', 
   const out = JSON.parse(run('export'));
   assert.equal(out.status, 'approved');
   assert.match(run('cluster', '--offline'), /0 event\(s\) fit no theme/);
+});
+
+test('CLI eval: plan without --yes; report and re-weight a saved run without model calls', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oes2-eval-'));
+  const cli = path.resolve('cli/oes.mjs');
+  const fwFile = path.join(dir, 'fw.json');
+  fs.writeFileSync(fwFile, JSON.stringify(fixture('framework-raw.json')));
+  const run = (...args) => execFileSync('node', [cli, ...args, '--workspace', path.join(dir, 'ws')], { encoding: 'utf8', env: { ...process.env, ANTHROPIC_API_KEY: '' } });
+  run('import', fwFile);
+  run('approve');
+  assert.match(run('eval', 'golden/sample-golden.json', '--trials', '2'), /Plan: 10 calls[\s\S]*Add --yes/);
+  const api = fakeAnthropic({ submit_classification: { orderSummary: 's', observations: [{ summary: 'x', changeRefs: ['v1.1'], code: 'BOOKING_CREATED', modifierIds: [], confidence: 0.9, rationale: 'r', uncertainty: null }] } });
+  const fw = normalizeFramework(fixture('framework-raw.json'), { version: 1, status: 'approved' });
+  const { run: r } = await runEvaluation(SETTINGS, fw, parseGolden(goldenFile('sample-golden.json')), { fetchImpl: api.fetchImpl });
+  const runFile = path.join(dir, 'run.json');
+  fs.writeFileSync(runFile, JSON.stringify(r));
+  assert.match(run('eval', '--run', runFile), /Golden-set agreement[\s\S]*SCHED-01/);
+  assert.match(run('eval', '--run', runFile, '--reweight', '1'), /Re-weighted with v1/);
 });

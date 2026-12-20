@@ -1,0 +1,20 @@
+{
+  "goldenSet": "My golden set",
+  "description": "Orders with the score the team agreed each should get. Replace the example case with your own.",
+  "tolerance": 5,
+  "cases": [
+    {
+      "caseId": "B1-01",
+      "scenarioId": "B1",
+      "scenarioName": "Flight cancelled, rebooked next day",
+      "expectedScore": 45,
+      "tolerance": 5,
+      "label": "FAILURE",
+      "notes": "Why the team agreed on this score",
+      "order": {
+        "orderId": "PASTE-THE-ORDER-JSON-HERE",
+        "changeGroup": []
+      }
+    }
+  ]
+}
