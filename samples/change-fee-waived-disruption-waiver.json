@@ -1,0 +1,1249 @@
+{
+  "orderId": "SYN_ORD_1329",
+  "changeGroup": [
+    {
+      "changeOperationGroup": [
+        {
+          "orderVersionNumber": 1,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "CREATE",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderId": "SYN_ORD_1329",
+                  "ownerCode": "AX",
+                  "pointOfSale": "IN",
+                  "orderVersionNumber": 1,
+                  "orderLockInd": false,
+                  "createdInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "userId": "agent-desk",
+                    "roleName": "CREATOR",
+                    "channelCode": "WEB",
+                    "dateTime": "2026-10-20T09:30:00.000Z"
+                  },
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-10-20T09:30:00.000Z"
+                  },
+                  "individuals": [
+                    {
+                      "entityId": 1,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 35,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR1329",
+                      "additionalName": {},
+                      "genderCode": "M",
+                      "givenName": "Nikhil",
+                      "surname": "Bose",
+                      "surnameEnglish": "Bose",
+                      "titleName": "MR",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 33,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR1330",
+                      "additionalName": {},
+                      "genderCode": "F",
+                      "givenName": "Sneha",
+                      "surname": "Bose",
+                      "surnameEnglish": "Bose",
+                      "titleName": "MRS",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    }
+                  ],
+                  "contacts": [
+                    {
+                      "entityId": 1,
+                      "entityType": "CONTACT",
+                      "relationships": [
+                        {
+                          "entityRefType": "INDIVIDUAL",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "contactPurpose": "STANDARD",
+                      "preferredLanguage": "English",
+                      "contactMode": "EMAIL",
+                      "preferredContactInd": true,
+                      "emailAddress": [
+                        {
+                          "attributeExtensions": null,
+                          "emailAddress": "nikhil.bose@example.com",
+                          "emailEnabledInd": true
+                        }
+                      ],
+                      "fullName": "Nikhil Bose"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "entityId": 1,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 6300.0,
+                          "originCode": "BLR",
+                          "destCode": "MAA"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyout1329"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 6300.0,
+                          "originCode": "MAA",
+                          "destCode": "BLR"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyret1329"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 6300.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-11-15T02:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Kempegowda International",
+                            "locationCode": "BLR"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-15T04:15:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Chennai International",
+                            "locationCode": "MAA",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "610",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "1"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "320",
+                                "carrierTypeName": "Airbus A320"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "180"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm1329a610",
+                          "dep": {
+                            "departureTerminal": "1"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 4,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 6300.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-11-22T11:00:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Chennai International",
+                            "locationCode": "MAA"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-22T12:45:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Kempegowda International",
+                            "locationCode": "BLR",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "615",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "1"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "320",
+                                "carrierTypeName": "Airbus A320"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "180"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm1329a615",
+                          "dep": {
+                            "departureTerminal": "1"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-1329-PAX1",
+                      "offerItemRefId": "OFR-1329-PAX1-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 90.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 18.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Domestic Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-1329-PAX2",
+                      "offerItemRefId": "OFR-1329-PAX2-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 90.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 18.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Domestic Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderRules": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 75.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            2
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 75.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    }
+                  ],
+                  "orderBalances": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 108.0,
+                      "totalPaid": 108.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 108.0,
+                      "totalPaid": 108.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    }
+                  ],
+                  "fareComponents": [
+                    {
+                      "entityId": 1,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTDOMW1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 90.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 18.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Domestic Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTDOMW1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 90.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 18.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Domestic Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "old": {}
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 2,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T08:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": {
+                        "disruptionWaiverInd": true,
+                        "waiverReferenceCode": "CYCLONE-MAA-2026-11",
+                        "waiverReasonCode": "SEVERE_WEATHER_FORECAST",
+                        "waiverValidFrom": "2026-11-08",
+                        "waiverValidTo": "2026-11-25"
+                      }
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Disruption waiver issued: due to a cyclone forecast to affect Chennai (MAA) around 15 Nov 2026, AirlineX is waiving the standard change fee for passengers rebooking flights to/from MAA between 08 Nov and 25 Nov 2026 (reference CYCLONE-MAA-2026-11).",
+                      "timeStamp": "2026-11-10T08:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 1,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-10-20T09:30:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 3,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T15:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 5,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 6300.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-11-19T02:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Kempegowda International",
+                            "locationCode": "BLR"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-19T04:15:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Chennai International",
+                            "locationCode": "MAA",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "616",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "1"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "320",
+                                "carrierTypeName": "Airbus A320"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "180"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm1329a616",
+                          "dep": {
+                            "departureTerminal": "1"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "REPLACES"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                5
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                5
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "CUSTOMER_CALL",
+                      "noteContent": "Both passengers requested to move their outbound flight later to avoid the forecast cyclone, citing the disruption waiver. Rebooked from AX610 (15 Nov) to AX616 (19 Nov), same route BLR-MAA. Return flight AX615 (22 Nov) unaffected.",
+                      "timeStamp": "2026-11-10T15:00:00.000Z",
+                      "userId": "agent-meera"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T08:00:00.000Z"
+                  },
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 4,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T15:10:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 6,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "SERVICE",
+                      "productCategory": "FEE",
+                      "productSubType": "CHANGE_FEE_WAIVER",
+                      "name": "CHANGE_FEE_WAIVER",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "waiverReasonCode": "SEVERE_WEATHER_FORECAST"
+                        },
+                        "productSpecificAttributes": {
+                          "descText": [
+                            "Change fee waived under disruption waiver CYCLONE-MAA-2026-11"
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                6
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "waiverReferenceCode": "CYCLONE-MAA-2026-11",
+                            "waiverAppliedInd": true,
+                            "normalChangeFeeAmount": {
+                              "amount": 75.0,
+                              "currencyCode": "USD"
+                            },
+                            "waivedAmount": {
+                              "amount": 75.0,
+                              "currencyCode": "USD"
+                            },
+                            "feeChargedAmount": {
+                              "amount": 0.0,
+                              "currencyCode": "USD"
+                            }
+                          },
+                          "serviceStatus": "WAIVED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                6
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "waiverReferenceCode": "CYCLONE-MAA-2026-11",
+                            "waiverAppliedInd": true,
+                            "normalChangeFeeAmount": {
+                              "amount": 75.0,
+                              "currencyCode": "USD"
+                            },
+                            "waivedAmount": {
+                              "amount": 75.0,
+                              "currencyCode": "USD"
+                            },
+                            "feeChargedAmount": {
+                              "amount": 0.0,
+                              "currencyCode": "USD"
+                            }
+                          },
+                          "serviceStatus": "WAIVED",
+                          "creationDateTime": "2026-10-20T09:30:00.000",
+                          "lastModifiedDateTime": "2026-10-20T09:30:00.000",
+                          "createdBy": "user1329",
+                          "modifiedBy": "user1329",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 3,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Standard USD 75.00 per-passenger change fee waived for both Nikhil and Sneha Bose under disruption waiver CYCLONE-MAA-2026-11. No fee charged for the AX610 to AX616 rebooking.",
+                      "timeStamp": "2026-11-10T15:10:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 5,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 5,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T15:20:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 4,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Case closed: revised itinerary (AX616 outbound / AX615 return) confirmed for both passengers at no additional cost, per the applicable disruption waiver.",
+                      "timeStamp": "2026-11-10T15:20:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-10T15:10:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "orderSummary": "This round-trip booking for two adult passengers, Nikhil and Sneha Bose, was created on October 20th, 2026 for travel from Bengaluru to Chennai and back, on flights AX610 and AX615. On November 10th, with a cyclone forecast to affect Chennai around the original 15 November outbound date, AirlineX issued a disruption waiver allowing passengers on affected MAA itineraries to change their flights without the standard fee. Both passengers took up the waiver and moved their outbound flight to AX616 on 19 November, keeping the same return flight. The change would normally have carried a USD 75.00 per-passenger fee under the fare rules, but this was fully waived for both passengers under the disruption waiver, with no additional charge applied. The case was closed the same day with the revised itinerary confirmed."
+}

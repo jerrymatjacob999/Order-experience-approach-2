@@ -1,0 +1,9 @@
+{
+  "samples": [
+    { "file": "schedule-change-beyond-threshold.json", "title": "Schedule change beyond threshold, missed connection, 3 calls" },
+    { "file": "goodwill-voucher-after-delay.json", "title": "Goodwill voucher after a 5h30 delay" },
+    { "file": "change-fee-waived-disruption-waiver.json", "title": "Change fee waived under a disruption waiver" },
+    { "file": "refund-within-quoted-timeline.json", "title": "Refund completed within the quoted timeline" },
+    { "file": "ancillaries-at-booking-completed.json", "title": "Ancillaries at booking, journey completed" }
+  ]
+}

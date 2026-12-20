@@ -1,0 +1,14 @@
+{
+  "name": "order-experience-approach-2",
+  "version": "1.0.0",
+  "description": "Order experience scoring, Approach 2: a Discovery LLM proposes an explicit Event & Impact Framework from historical orders, humans govern it, a Classification LLM applies it with confidence scores, and low-confidence events feed a second learning loop that evolves the framework.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node cli/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "oes": "node cli/oes.mjs"
+  }
+}

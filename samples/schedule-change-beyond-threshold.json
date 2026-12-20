@@ -1,0 +1,1434 @@
+{
+  "orderId": "SYN_ORD_4102",
+  "changeGroup": [
+    {
+      "changeOperationGroup": [
+        {
+          "orderVersionNumber": 1,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "CREATE",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderId": "SYN_ORD_4102",
+                  "ownerCode": "AX",
+                  "pointOfSale": "IN",
+                  "orderVersionNumber": 1,
+                  "createdInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "userId": "agent-desk",
+                    "roleName": "CREATOR",
+                    "channelCode": "WEB",
+                    "dateTime": "2026-06-01T10:00:00.000Z"
+                  },
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-06-01T10:00:00.000Z"
+                  },
+                  "individuals": [
+                    {
+                      "entityId": 1,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 36,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR5591",
+                      "additionalName": {},
+                      "genderCode": "M",
+                      "givenName": "Rahul",
+                      "surname": "Menon",
+                      "surnameEnglish": "Menon",
+                      "titleName": "MR",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 33,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR5592",
+                      "additionalName": {},
+                      "genderCode": "F",
+                      "givenName": "Anjali",
+                      "surname": "Menon",
+                      "surnameEnglish": "Menon",
+                      "titleName": "MRS",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    }
+                  ],
+                  "contacts": [
+                    {
+                      "entityId": 1,
+                      "entityType": "CONTACT",
+                      "relationships": [
+                        {
+                          "entityRefType": "INDIVIDUAL",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "contactPurpose": "STANDARD",
+                      "preferredLanguage": "English",
+                      "contactMode": "EMAIL",
+                      "preferredContactInd": true,
+                      "emailAddress": [
+                        {
+                          "attributeExtensions": null,
+                          "emailAddress": "rahul.menon@example.com",
+                          "emailEnabledInd": true
+                        }
+                      ],
+                      "fullName": "Rahul Menon"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "entityId": 1,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "OW",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 46500.0,
+                          "originCode": "COK",
+                          "destCode": "MEL"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrny4102"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            2,
+                            3
+                          ],
+                          "relationshipType": "CHILD"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "OW",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 21300.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T02:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Cochin International",
+                            "locationCode": "COK"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-10T11:15:00.000+00:00",
+                            "timeZone": "GMT+08:00",
+                            "stationName": "Singapore Changi",
+                            "locationCode": "SIN",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "341",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "1"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "788",
+                                "carrierTypeName": "Boeing 787-8"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "2280"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm4102a341",
+                          "dep": {
+                            "departureTerminal": "2"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "OW",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 25200.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T11:30:00.000+00:00",
+                            "timeZone": "GMT+08:00",
+                            "stationName": "Singapore Changi",
+                            "locationCode": "SIN"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-10T20:15:00.000+00:00",
+                            "timeZone": "GMT+10:00",
+                            "stationName": "Melbourne Airport",
+                            "locationCode": "MEL",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "782",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "2"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "359",
+                                "carrierTypeName": "Airbus A350-900"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "3760"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm4102a782",
+                          "dep": {
+                            "departureTerminal": "1"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-4102-PAX1",
+                      "offerItemRefId": "OFR-4102-PAX1-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 745.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 145.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                2
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-4102-PAX2",
+                      "offerItemRefId": "OFR-4102-PAX2-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 745.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 145.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                2
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderRules": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 60.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            2
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 60.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    }
+                  ],
+                  "orderBalances": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 890.0,
+                      "totalPaid": 890.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 890.0,
+                      "totalPaid": 890.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    }
+                  ],
+                  "fareComponents": [
+                    {
+                      "entityId": 1,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YOWAXNR2",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 745.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 145.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YOWAXNR2",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 745.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 145.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "old": {}
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 2,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T09:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": {
+                        "scheduleChangeInd": true,
+                        "delayMinutes": 255,
+                        "changeReasonCode": "OPERATIONAL",
+                        "exceedsPolicyThresholdInd": true,
+                        "policyThresholdMinutes": 180
+                      },
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T06:45:00.000+00:00",
+                            "locationCode": "COK"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-10T15:30:00.000+00:00",
+                            "locationCode": "SIN"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Schedule change: Flight AX341 (COK-SIN) departure moved from 02:30 to 06:45 UTC (a delay of 4h15m), exceeding the 3-hour policy-defined significant-change threshold. Passengers Rahul and Anjali Menon notified.",
+                      "timeStamp": "2026-07-08T09:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 1,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-06-01T10:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T02:30:00.000+00:00",
+                            "locationCode": "COK"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-10T11:15:00.000+00:00",
+                            "locationCode": "SIN"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 3,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T09:10:00.000Z"
+                  },
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CANCELLED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CANCELLED"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Due to the AX341 schedule change, both passengers will arrive into SIN at 15:30, after their connecting flight AX782 (SIN-MEL, scheduled departure 11:30) has already left. Connection marked missed; rebooking in progress.",
+                      "timeStamp": "2026-07-08T09:10:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T09:00:00.000Z"
+                  },
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 4,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T10:30:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T17:45:00.000+00:00",
+                            "locationCode": "SIN"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-11T02:30:00.000+00:00",
+                            "locationCode": "MEL"
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "784",
+                            "carrierCode": "AX"
+                          },
+                          "flightSegmentID": "Isgm4102a784"
+                        }
+                      }
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 3,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Both passengers rebooked onto alternate flight AX784 (SIN-MEL), now departing 17:45 (previously AX782 at 03:30 UTC), arriving MEL 02:30 the following day.",
+                      "timeStamp": "2026-07-08T10:30:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T09:10:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-07-10T03:30:00.000+00:00",
+                            "locationCode": "SIN"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-07-10T12:15:00.000+00:00",
+                            "locationCode": "MEL"
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "782",
+                            "carrierCode": "AX"
+                          },
+                          "flightSegmentID": "Isgm4102a782"
+                        }
+                      }
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CANCELLED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CANCELLED"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 5,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 5,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T13:20:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 4,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "CUSTOMER_CALL",
+                      "noteContent": "Customer call 1 (13:20): Rahul Menon called, frustrated about the delay and missed connection. Agent Divya apologized, confirmed the AX784 rebooking, and said she would check on possible compensation for the extended wait at COK.",
+                      "timeStamp": "2026-07-08T13:20:00.000Z",
+                      "userId": "agent-divya"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T10:30:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 6,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 6,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T16:05:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 5,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "CUSTOMER_CALL",
+                      "noteContent": "Customer call 2 (16:05): Passenger called again asking about compensation status. Agent Suresh confirmed complimentary meal coupons for both passengers were approved and would be issued shortly for the extended wait at Kochi.",
+                      "timeStamp": "2026-07-08T16:05:00.000Z",
+                      "userId": "agent-suresh"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 5,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T13:20:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 7,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 7,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T17:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 4,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "SERVICE",
+                      "productCategory": "COMPENSATION",
+                      "productSubType": "MEAL_VOUCHER",
+                      "name": "MEAL_VOUCHER",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "compensationReasonCode": "EXTENDED_WAIT_DEPARTURE_DELAY"
+                        },
+                        "productSpecificAttributes": {
+                          "descText": [
+                            "Complimentary meal coupon - extended wait at COK due to delayed departure"
+                          ]
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "voucherCode": "AXMEAL88213"
+                          },
+                          "serviceStatus": "FULFILLED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "voucherCode": "AXMEAL88214"
+                          },
+                          "serviceStatus": "FULFILLED",
+                          "creationDateTime": "2026-06-01T10:00:00.000",
+                          "lastModifiedDateTime": "2026-06-01T10:00:00.000",
+                          "createdBy": "user902",
+                          "modifiedBy": "user902",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 6,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Complimentary meal coupons issued: AXMEAL88213 (Rahul Menon), AXMEAL88214 (Anjali Menon), for the extended wait at Kochi caused by the AX341 departure delay.",
+                      "timeStamp": "2026-07-08T17:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 6,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T16:05:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 8,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 8,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T18:30:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 7,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "CUSTOMER_CALL",
+                      "noteContent": "Customer call 3 (18:30): Rahul Menon called to confirm both meal coupons were received and to reconfirm the new AX784 boarding details. Agent Divya reconfirmed the itinerary end-to-end.",
+                      "timeStamp": "2026-07-08T18:30:00.000Z",
+                      "userId": "agent-divya"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 7,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T17:00:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 9,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 9,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T18:45:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 8,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Case closed: revised itinerary (AX341 delayed departure, AX784 alternate connection) confirmed for both passengers; meal coupon compensation fulfilled.",
+                      "timeStamp": "2026-07-08T18:45:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 8,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-07-08T18:30:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "orderSummary": "This one-way booking for two adult passengers, Rahul and Anjali Menon, was created on June 1st, 2026 for travel from Kochi to Melbourne via Singapore, connecting from flight AX341 onto flight AX782. On July 8th, two days before departure, the airline rescheduled AX341's departure by 4 hours 15 minutes, breaching the 3-hour significant-change policy threshold, which meant both passengers would arrive into Singapore after their connecting flight AX782 had already left. The connection was marked missed and both passengers were rebooked onto an alternate flight, AX784, departing later the same day. Rahul called customer service three times over the following hours; agents Divya and Suresh confirmed the rebooking and arranged complimentary meal coupons for both passengers to cover their extended wait at Kochi, and the case was closed once the coupons were confirmed received and the new itinerary reconfirmed."
+}

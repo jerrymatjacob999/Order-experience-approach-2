@@ -1,0 +1,15 @@
+{
+  "name": "Test framework",
+  "baseline": 80,
+  "bands": [{ "name": "Excellent", "min": 85 }, { "name": "Good", "min": 70 }, { "name": "Fair", "min": 50 }, { "name": "Poor", "min": 0 }],
+  "confidenceThreshold": 0.7,
+  "scoringPrinciples": ["Disruptions caused by the airline hurt; recovery offsets part of it."],
+  "classificationGuidance": ["One observation per occurrence; notes that restate a structured change belong to the same observation."],
+  "events": [
+    { "code": "BOOKING_CREATED", "name": "Booking created", "category": "lifecycle", "description": "The order is created.", "recognitionCues": ["version 1 CREATE"], "points": 0, "modifiers": [], "maxPerOrder": 1 },
+    { "code": "FLIGHT_DELAY", "name": "Flight delay", "category": "disruption", "description": "A flight departs later than scheduled.", "recognitionCues": ["attributeExtensions.delayMinutes"], "points": -10, "modifiers": [{ "id": "BEYOND_THRESHOLD", "description": "Delay exceeds the policy threshold", "points": -5 }], "maxPerOrder": null },
+    { "code": "GOODWILL_VOUCHER", "name": "Goodwill voucher", "category": "recovery", "description": "A voucher is issued as an apology.", "recognitionCues": ["productCategory COMPENSATION", "voucherCode"], "points": 4, "modifiers": [], "maxPerOrder": 1 },
+    { "code": "JOURNEY_COMPLETED", "name": "Journey completed", "category": "fulfilment", "description": "All flights flown.", "recognitionCues": ["serviceStatus FLOWN"], "points": 3, "modifiers": [], "maxPerOrder": 1 }
+  ],
+  "scenarios": [{ "name": "Delay with goodwill", "description": "A delay recovered by a voucher", "orderIds": ["order-1"] }]
+}

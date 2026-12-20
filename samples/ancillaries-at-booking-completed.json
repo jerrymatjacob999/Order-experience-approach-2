@@ -1,0 +1,1163 @@
+{
+  "orderId": "SYN_ORD_1187",
+  "changeGroup": [
+    {
+      "changeOperationGroup": [
+        {
+          "orderVersionNumber": 1,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "CREATE",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderId": "SYN_ORD_1187",
+                  "ownerCode": "AX",
+                  "pointOfSale": "IN",
+                  "orderVersionNumber": 1,
+                  "orderLockInd": false,
+                  "createdInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "userId": "agent-desk",
+                    "roleName": "CREATOR",
+                    "channelCode": "WEB",
+                    "dateTime": "2026-08-15T10:00:00.000Z"
+                  },
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-08-15T10:00:00.000Z"
+                  },
+                  "individuals": [
+                    {
+                      "entityId": 1,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 33,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR1187",
+                      "additionalName": {},
+                      "genderCode": "M",
+                      "givenName": "Ishaan",
+                      "surname": "Verma",
+                      "surnameEnglish": "Verma",
+                      "titleName": "MR",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 30,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR1188",
+                      "additionalName": {},
+                      "genderCode": "F",
+                      "givenName": "Tara",
+                      "surname": "Verma",
+                      "surnameEnglish": "Verma",
+                      "titleName": "MRS",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    }
+                  ],
+                  "contacts": [
+                    {
+                      "entityId": 1,
+                      "entityType": "CONTACT",
+                      "relationships": [
+                        {
+                          "entityRefType": "INDIVIDUAL",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "contactPurpose": "STANDARD",
+                      "preferredLanguage": "English",
+                      "contactMode": "EMAIL",
+                      "preferredContactInd": true,
+                      "emailAddress": [
+                        {
+                          "attributeExtensions": null,
+                          "emailAddress": "ishaan.verma@example.com",
+                          "emailEnabledInd": true
+                        }
+                      ],
+                      "fullName": "Ishaan Verma"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "entityId": 1,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 21600.0,
+                          "originCode": "DEL",
+                          "destCode": "SIN"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyout1187"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 20700.0,
+                          "originCode": "SIN",
+                          "destCode": "DEL"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyret1187"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 21600.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-09-10T20:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Indira Gandhi International",
+                            "locationCode": "DEL"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-09-11T02:30:00.000+00:00",
+                            "timeZone": "GMT+08:00",
+                            "stationName": "Singapore Changi",
+                            "locationCode": "SIN",
+                            "changeOfDay": 1
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "501",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "1"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "789",
+                                "carrierTypeName": "Boeing 787-9"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "2580"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm1187a501",
+                          "dep": {
+                            "departureTerminal": "3"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 4,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 20700.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-09-17T09:15:00.000+00:00",
+                            "timeZone": "GMT+08:00",
+                            "stationName": "Singapore Changi",
+                            "locationCode": "SIN"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-09-17T12:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Indira Gandhi International",
+                            "locationCode": "DEL",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "504",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "3"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "789",
+                                "carrierTypeName": "Boeing 787-9"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "2580"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm1187a504",
+                          "dep": {
+                            "departureTerminal": "1"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 5,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "BAGGAGE",
+                      "productCategory": "ANCILLARY",
+                      "productSubType": "CHECKED",
+                      "name": "CHECKED",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "baggageType": "CHECKED",
+                          "baggageAllowanceID": "PbgaExtra1187",
+                          "baggageDeterminingCarrier": {
+                            "carrierDesigCode": "AX"
+                          },
+                          "pieceAllowance": [
+                            {
+                              "weightAllowance": [
+                                {
+                                  "maximumWeightMeasure": {
+                                    "unitCode": "KG",
+                                    "value": 23.0
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "productSpecificAttributes": {
+                          "pieceAllowance": [
+                            {
+                              "totalQty": 1,
+                              "applicablePartyText": "Traveler"
+                            }
+                          ],
+                          "descText": [
+                            "Additional checked bag, up to 23kg"
+                          ],
+                          "applicablePartyText": "Traveler"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 6,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "SEAT",
+                      "productCategory": "ANCILLARY",
+                      "productSubType": "EXTRA_LEGROOM",
+                      "name": "EXTRA_LEGROOM",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "seatCharacteristicCode": "L",
+                          "cabinTypeCode": "Y"
+                        },
+                        "productSpecificAttributes": {
+                          "seatNumber": "17A",
+                          "seatRowText": "17",
+                          "descText": [
+                            "Extra legroom seat"
+                          ]
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 7,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "MEAL",
+                      "productCategory": "ANCILLARY",
+                      "productSubType": "SPECIAL_MEAL",
+                      "name": "SPECIAL_MEAL",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "mealCode": "VGML",
+                          "dietaryCategory": "VEGETARIAN"
+                        },
+                        "productSpecificAttributes": {
+                          "descText": [
+                            "Vegetarian meal"
+                          ]
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 8,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "SERVICE",
+                      "productCategory": "ANCILLARY",
+                      "productSubType": "LOUNGE",
+                      "name": "LOUNGE",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "serviceLocationCode": "DEL",
+                          "serviceTypeCode": "LOUNGE_ACCESS"
+                        },
+                        "productSpecificAttributes": {
+                          "descText": [
+                            "Airport lounge access at Delhi departure"
+                          ]
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-1187-PAX1",
+                      "offerItemRefId": "OFR-1187-PAX1-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 450.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 85.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "SERVICE_ITEM",
+                              "entityRefIds": [
+                                1
+                              ],
+                              "relationshipType": "ASSOCIATED"
+                            },
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                5
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX",
+                          "price": {
+                            "amount": 60.0,
+                            "currencyCode": "USD"
+                          }
+                        },
+                        {
+                          "entityId": 7,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "SERVICE_ITEM",
+                              "entityRefIds": [
+                                1
+                              ],
+                              "relationshipType": "ASSOCIATED"
+                            },
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                7
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX",
+                          "price": {
+                            "amount": 0.0,
+                            "currencyCode": "USD"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-1187-PAX2",
+                      "offerItemRefId": "OFR-1187-PAX2-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 450.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 85.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "SERVICE_ITEM",
+                              "entityRefIds": [
+                                3
+                              ],
+                              "relationshipType": "ASSOCIATED"
+                            },
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                6
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX",
+                          "price": {
+                            "amount": 50.0,
+                            "currencyCode": "USD"
+                          }
+                        },
+                        {
+                          "entityId": 8,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "SERVICE_ITEM",
+                              "entityRefIds": [
+                                3
+                              ],
+                              "relationshipType": "ASSOCIATED"
+                            },
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                8
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-08-15T10:00:00.000",
+                          "lastModifiedDateTime": "2026-08-15T10:00:00.000",
+                          "createdBy": "user1187",
+                          "modifiedBy": "user1187",
+                          "ownerCode": "AX",
+                          "price": {
+                            "amount": 70.0,
+                            "currencyCode": "USD"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "orderRules": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 75.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            2
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 75.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    }
+                  ],
+                  "orderBalances": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 645.0,
+                      "totalPaid": 645.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 655.0,
+                      "totalPaid": 655.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    }
+                  ],
+                  "fareComponents": [
+                    {
+                      "entityId": 1,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTINTL6",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 450.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 85.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTINTL6",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 450.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 85.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "old": {}
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 2,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-09-17T13:00:00.000Z"
+                  },
+                  "orderLockInd": true,
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FULFILLED"
+                        },
+                        {
+                          "entityId": 7,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FULFILLED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FULFILLED"
+                        },
+                        {
+                          "entityId": 8,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FULFILLED"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Journey completed: both flights (AX501 outbound, AX504 return) flown exactly as scheduled with no delays, changes, or disruptions of any kind. All ancillaries booked at the time of original reservation - checked baggage and special meal for Ishaan Verma, extra-legroom seat and lounge access for Tara Verma - were fulfilled without issue. Order locked.",
+                      "timeStamp": "2026-09-17T13:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 1,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-08-15T10:00:00.000Z"
+                  },
+                  "orderLockInd": false,
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 7,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 8,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "orderSummary": "This round-trip booking for two adult passengers, Ishaan and Tara Verma, was created on August 15th, 2026 for travel from Delhi to Singapore and back, direct both ways on flights AX501 and AX504. All ancillary services were booked as part of this original reservation itself, not added later: additional checked baggage and a vegetarian special meal for Ishaan on the outbound sector, and an extra-legroom seat and airport lounge access at Delhi for Tara. No changes, delays, or issues were recorded against the order at any point after booking. Both flights operated exactly as scheduled, and the journey was marked complete on September 17th with every ancillary service fulfilled as booked."
+}

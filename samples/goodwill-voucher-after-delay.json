@@ -1,0 +1,1157 @@
+{
+  "orderId": "SYN_ORD_9247",
+  "changeGroup": [
+    {
+      "changeOperationGroup": [
+        {
+          "orderVersionNumber": 1,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "CREATE",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderId": "SYN_ORD_9247",
+                  "ownerCode": "AX",
+                  "pointOfSale": "IN",
+                  "orderVersionNumber": 1,
+                  "orderLockInd": false,
+                  "createdInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "userId": "agent-desk",
+                    "roleName": "CREATOR",
+                    "channelCode": "WEB",
+                    "dateTime": "2026-09-25T09:00:00.000Z"
+                  },
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-09-25T09:00:00.000Z"
+                  },
+                  "individuals": [
+                    {
+                      "entityId": 1,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 34,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR9401",
+                      "additionalName": {},
+                      "genderCode": "F",
+                      "givenName": "Priya",
+                      "surname": "Desai",
+                      "surnameEnglish": "Desai",
+                      "titleName": "MS",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "INDIVIDUAL",
+                      "attributeExtensions": null,
+                      "individualTypeCode": "ADT",
+                      "staffInd": false,
+                      "age": 36,
+                      "citizenshipCountryCode": "IN",
+                      "profileConsentInd": true,
+                      "profileId": "PR9402",
+                      "additionalName": {},
+                      "genderCode": "M",
+                      "givenName": "Arjun",
+                      "surname": "Desai",
+                      "surnameEnglish": "Desai",
+                      "titleName": "MR",
+                      "employee": {
+                        "attributeExtensions": null
+                      },
+                      "languageUsage": {
+                        "attributeExtensions": null,
+                        "languageCode": "EN",
+                        "languageUsage": "English"
+                      }
+                    }
+                  ],
+                  "contacts": [
+                    {
+                      "entityId": 1,
+                      "entityType": "CONTACT",
+                      "relationships": [
+                        {
+                          "entityRefType": "INDIVIDUAL",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "contactPurpose": "STANDARD",
+                      "preferredLanguage": "English",
+                      "contactMode": "EMAIL",
+                      "preferredContactInd": true,
+                      "emailAddress": [
+                        {
+                          "attributeExtensions": null,
+                          "emailAddress": "priya.desai@example.com",
+                          "emailEnabledInd": true
+                        }
+                      ],
+                      "fullName": "Priya Desai"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "entityId": 1,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 33300.0,
+                          "originCode": "BOM",
+                          "destCode": "LHR"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyout9247"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            3
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "JOURNEY",
+                      "name": "JOURNEY",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 30600.0,
+                          "originCode": "LHR",
+                          "destCode": "BOM"
+                        },
+                        "productSpecificAttributes": {
+                          "journeyId": "Pjrnyret9247"
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "CHILD"
+                        },
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 33300.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-11-05T01:00:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Chhatrapati Shivaji Maharaj International",
+                            "locationCode": "BOM"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-05T10:15:00.000+00:00",
+                            "timeZone": "GMT+00:00",
+                            "stationName": "Heathrow Airport",
+                            "locationCode": "LHR",
+                            "changeOfDay": 0
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "206",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "2"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "77W",
+                                "carrierTypeName": "Boeing 777-300ER"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "4480"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm9247a206",
+                          "dep": {
+                            "departureTerminal": "2"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            1
+                          ],
+                          "relationshipType": "PARENT"
+                        },
+                        {
+                          "productRefIds": [
+                            4
+                          ],
+                          "relationshipType": "PEER"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 4,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "FLIGHT",
+                      "productCategory": "RTT",
+                      "productSubType": "SEGMENT",
+                      "name": "SEGMENT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "duration": 30600.0,
+                          "dep": {
+                            "scheduledDateTime": "2026-11-12T14:00:00.000+00:00",
+                            "timeZone": "GMT+00:00",
+                            "stationName": "Heathrow Airport",
+                            "locationCode": "LHR"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-13T01:30:00.000+00:00",
+                            "timeZone": "GMT+05:30",
+                            "stationName": "Chhatrapati Shivaji Maharaj International",
+                            "locationCode": "BOM",
+                            "changeOfDay": 1
+                          }
+                        },
+                        "productSpecificAttributes": {
+                          "marketingCarrierInfo": {
+                            "carrierName": "AirlineX",
+                            "marketingCarrierNumberText": "209",
+                            "carrierCode": "AX"
+                          },
+                          "rbd": {
+                            "rbdCode": "Y"
+                          },
+                          "arrival": {
+                            "arrivalTerminal": "2"
+                          },
+                          "cabinType": {
+                            "cabinTypeCode": "Y",
+                            "cabinTypeName": "ECONOMY"
+                          },
+                          "datedOperatingLeg": [
+                            {
+                              "carrierType": {
+                                "carrierTypeCode": "77W",
+                                "carrierTypeName": "Boeing 777-300ER"
+                              },
+                              "distanceMeasure": {
+                                "unit": "Miles",
+                                "value": "4480"
+                              }
+                            }
+                          ],
+                          "flightSegmentID": "Isgm9247a209",
+                          "dep": {
+                            "departureTerminal": "2"
+                          }
+                        }
+                      },
+                      "productRelationships": [
+                        {
+                          "productRefIds": [
+                            2
+                          ],
+                          "relationshipType": "PARENT"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-9247-PAX1",
+                      "offerItemRefId": "OFR-9247-PAX1-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 585.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 120.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "orderItemStatus": "ACTIVE",
+                      "offerRefId": "OFR-9247-PAX2",
+                      "offerItemRefId": "OFR-9247-PAX2-1",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 585.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 120.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      },
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                3
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                4
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderRules": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            1
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 90.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_RULE",
+                      "relationships": [
+                        {
+                          "entityRefType": "FARE_COMPONENT_INFO",
+                          "entityRefIds": [
+                            2
+                          ],
+                          "relationshipType": "ASSOCIATED"
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "typeOfRestriction": "CHANGE",
+                      "allowedModificationInd": true,
+                      "feeAmount": {
+                        "amount": 90.0,
+                        "currencyCode": "USD"
+                      },
+                      "feeApproximateInd": false,
+                      "feeMaximumAmount": {},
+                      "feeMinimumAmount": {},
+                      "refundDescription": "true",
+                      "refundFixedAmount": {},
+                      "refundMaximumAmount": {},
+                      "refundMinimumAmount": {}
+                    }
+                  ],
+                  "orderBalances": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 705.0,
+                      "totalPaid": 705.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_BALANCE",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "totalOwed": 705.0,
+                      "totalPaid": 705.0,
+                      "outstandingBalanceAmount": 0.0,
+                      "owedCurrency": "USD"
+                    }
+                  ],
+                  "fareComponents": [
+                    {
+                      "entityId": 1,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            1
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTINTL5",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 585.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 120.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "FARE_COMPONENT_INFO",
+                      "relationships": [
+                        {
+                          "entityRefType": "ORDER_ITEM",
+                          "entityRefIds": [
+                            2
+                          ]
+                        }
+                      ],
+                      "attributeExtensions": null,
+                      "fareBasis": "YRTINTL5",
+                      "price": {
+                        "attributeExtensions": null,
+                        "baseAmount": {
+                          "amount": 585.0,
+                          "currencyCode": "USD"
+                        },
+                        "tax": [
+                          {
+                            "attributeExtensions": null,
+                            "baseAmount": {
+                              "amount": 120.0,
+                              "currencyCode": "USD"
+                            },
+                            "country": "IN",
+                            "description": [
+                              "India Departure Tax"
+                            ],
+                            "taxCode": "IN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "old": {}
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 2,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-04T20:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": {
+                        "delayInd": true,
+                        "delayMinutes": 330,
+                        "delayReasonCode": "AIRCRAFT_TECHNICAL_ISSUE",
+                        "exceedsPolicyThresholdInd": true,
+                        "policyThresholdMinutes": 180
+                      },
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-11-05T06:30:00.000+00:00",
+                            "locationCode": "BOM"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-05T15:45:00.000+00:00",
+                            "locationCode": "LHR"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Flight AX206 (BOM-LHR, 05 Nov 2026) delayed by 5h30m due to an aircraft technical issue, now departing 12:00 IST instead of 06:30 IST. Both passengers notified.",
+                      "timeStamp": "2026-11-04T20:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 1,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-09-25T09:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 3,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "dep": {
+                            "scheduledDateTime": "2026-11-05T01:00:00.000+00:00",
+                            "locationCode": "BOM"
+                          },
+                          "arrival": {
+                            "scheduledDateTime": "2026-11-05T10:15:00.000+00:00",
+                            "locationCode": "LHR"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 3,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-05T19:00:00.000Z"
+                  },
+                  "products": [
+                    {
+                      "entityId": 5,
+                      "entityType": "PRODUCT",
+                      "attributeExtensions": null,
+                      "productType": "SERVICE",
+                      "productCategory": "COMPENSATION",
+                      "productSubType": "TRAVEL_CREDIT",
+                      "name": "TRAVEL_CREDIT",
+                      "version": 1,
+                      "productCatalogVersion": 1,
+                      "productAttributes": {
+                        "categorySpecificAttributes": {
+                          "compensationReasonCode": "FLIGHT_DELAY_GOODWILL"
+                        },
+                        "productSpecificAttributes": {
+                          "descText": [
+                            "Goodwill travel voucher - flight delay AX206"
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 5,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                1
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                5
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "voucherCode": "AXGW9247001",
+                            "voucherAmount": {
+                              "amount": 150.0,
+                              "currencyCode": "USD"
+                            },
+                            "issueDate": "2026-11-05",
+                            "expiryDate": "2027-11-05",
+                            "redemptionStatus": "UNREDEEMED",
+                            "isValidInd": true
+                          },
+                          "serviceStatus": "ISSUED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 6,
+                          "entityType": "SERVICE_ITEM",
+                          "relationships": [
+                            {
+                              "entityRefType": "INDIVIDUAL",
+                              "entityRefIds": [
+                                2
+                              ]
+                            },
+                            {
+                              "entityRefType": "PRODUCT",
+                              "entityRefIds": [
+                                5
+                              ]
+                            }
+                          ],
+                          "attributeExtensions": {
+                            "voucherCode": "AXGW9247002",
+                            "voucherAmount": {
+                              "amount": 150.0,
+                              "currencyCode": "USD"
+                            },
+                            "issueDate": "2026-11-05",
+                            "expiryDate": "2027-11-05",
+                            "redemptionStatus": "UNREDEEMED",
+                            "isValidInd": true
+                          },
+                          "serviceStatus": "ISSUED",
+                          "creationDateTime": "2026-09-25T09:00:00.000",
+                          "lastModifiedDateTime": "2026-09-25T09:00:00.000",
+                          "createdBy": "user924",
+                          "modifiedBy": "user924",
+                          "ownerCode": "AX"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Goodwill travel voucher issued to both passengers as an apology for the AX206 delay: USD 150.00 each (AXGW9247001 for Priya Desai, AXGW9247002 for Arjun Desai), valid for future travel until 05 Nov 2027.",
+                      "timeStamp": "2026-11-05T19:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 2,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-04T20:00:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 4,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-13T02:00:00.000Z"
+                  },
+                  "orderLockInd": true,
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "FLOWN"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderNotes": [
+                    {
+                      "entityId": 3,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Journey completed: AX206 (delayed) and AX209 both flown; passengers arrived back in Mumbai on 13 Nov 2026. Order locked.",
+                      "timeStamp": "2026-11-13T02:00:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 3,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-05T19:00:00.000Z"
+                  },
+                  "orderItems": [
+                    {
+                      "entityId": 1,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 1,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 2,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    },
+                    {
+                      "entityId": 2,
+                      "entityType": "ORDER_ITEM",
+                      "attributeExtensions": null,
+                      "serviceItems": [
+                        {
+                          "entityId": 3,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        },
+                        {
+                          "entityId": 4,
+                          "entityType": "SERVICE_ITEM",
+                          "attributeExtensions": null,
+                          "serviceStatus": "CONFIRMED"
+                        }
+                      ]
+                    }
+                  ],
+                  "orderLockInd": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "orderVersionNumber": 5,
+          "distributionChainList": [
+            {
+              "entityId": 1,
+              "entityType": "DISTRIBUTION_CHAIN_LINK",
+              "attributeExtensions": {
+                "created": true
+              },
+              "ordinal": 1,
+              "salesBranchId": "BR014",
+              "salesAgentId": "AG067",
+              "participatingOrg": {
+                "attributeExtensions": null,
+                "orgId": "ORG001",
+                "orgName": "AirlineX",
+                "orgRole": "SELLER"
+              }
+            }
+          ],
+          "changeOperation": [
+            {
+              "changeTypeCode": "MODIFY",
+              "new": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 5,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-13T02:15:00.000Z"
+                  },
+                  "orderNotes": [
+                    {
+                      "entityId": 4,
+                      "entityType": "ORDER_NOTE",
+                      "attributeExtensions": null,
+                      "noteType": "OPERATIONAL",
+                      "noteContent": "Case closed on the AX206 delay. Goodwill vouchers AXGW9247001 (Priya Desai) and AXGW9247002 (Arjun Desai), USD 150.00 each, remain valid and unredeemed, usable for future travel until 05 Nov 2027.",
+                      "timeStamp": "2026-11-13T02:15:00.000Z",
+                      "userId": "agent-desk"
+                    }
+                  ]
+                }
+              },
+              "old": {
+                "order": {
+                  "attributeExtensions": null,
+                  "orderVersionNumber": 4,
+                  "lastModifiedInfo": {
+                    "entityType": "AUDIT_INFO",
+                    "attributeExtensions": null,
+                    "dateTime": "2026-11-13T02:00:00.000Z"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "orderSummary": "This round-trip booking for two adult passengers, Priya and Arjun Desai, was created on September 25th, 2026 for travel from Mumbai to London Heathrow and back, direct both ways on flights AX206 and AX209. On November 4th, the evening before departure, the airline announced flight AX206 would be delayed 5 hours 30 minutes due to an aircraft technical issue. As an apology, the airline issued both passengers a USD 150.00 goodwill travel voucher the following day, valid for one year. Both flights were eventually flown and the passengers completed their round trip as planned, returning to Mumbai on November 13th. The case was closed the same day with both goodwill vouchers confirmed still valid and unredeemed, available for use on a future booking until November 5th, 2027."
+}
