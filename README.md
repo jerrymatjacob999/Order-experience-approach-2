@@ -78,8 +78,29 @@ back to the raw order (tested).
 
 ### 2. Discovery LLM → draft framework
 
-`js/discovery.js` sends the digests of up to 40 historical orders to the Discovery model, which
-returns:
+**Input.** Upload any mix of:
+
+- a single order history (`{ changeGroup: [...] }`),
+- a list of order histories, or `{ "orders": [...] }`,
+- a golden-set style file of cases: `{ "cases": [{ caseId, scenarioId, scenarioName, label, notes, order }] }`
+  (a bare list of such cases works too; `history` is accepted in place of `order`).
+
+From a case file only the case id, scenario and label are kept with each order. Notes and agreed
+scores are dropped and never reach the Discovery model.
+
+**What is sent.** You choose an input budget (60k, 120k (default), 200k tokens or no limit).
+Orders are picked one per scenario first, then second examples, and so on, until the budget is
+used, so a small budget still covers as many scenarios as it can. The page shows the plan (for
+example *46 of 77 orders, about 119k tokens, covering 41 of 41 scenarios*) and marks which orders
+are sent.
+
+**Hints (optional, off by default).** With *Show the model each order's scenario name and label*,
+every order is tagged with the reviewer's scenario name and label (e.g. FAILURE / AT_RISK /
+CONTROL). The model then learns what your team calls a failure, but it is told to define every
+event from the order data. If you later evaluate on the same orders, expect the result to look
+better than it would on unseen orders.
+
+`js/discovery.js` sends the redacted digests to the Discovery model, which returns:
 
 | Part | What it is |
 |---|---|
@@ -249,6 +270,7 @@ The same workflow from the command line; state is kept in `workspace/state.json`
 ```bash
 export ANTHROPIC_API_KEY=…
 node cli/oes.mjs discover samples/*.json --instructions "Delays over 3 hours are severe"
+node cli/oes.mjs discover order_history_data.json --budget 0 --hints   # a case file: all orders, with labels
 node cli/oes.mjs show --draft
 node cli/oes.mjs refine "Goodwill vouchers should be worth 6 points"
 node cli/oes.mjs approve --summary "Agreed with ops"

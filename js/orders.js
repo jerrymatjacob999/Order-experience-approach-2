@@ -22,6 +22,40 @@ export function orderFormatProblem(h) {
   return 'none of its changeGroup entries has a changeOperationGroup with changeOperation records, so there are no order versions to read.';
 }
 
+/**
+ * Every order in an uploaded JSON value, whatever the wrapper:
+ *   - one order history
+ *   - a list of order histories
+ *   - a golden-set file { goldenSet, cases: [{ caseId, scenarioId, scenarioName, label, order }] }
+ *     or a bare list of such cases (the order may also be under "history")
+ *   - { orders: [...] }
+ * Case details (id, scenario, label) are kept as `meta`; agreed scores and notes are not, so they
+ * can never reach the Discovery or Classification models.
+ * @returns {{ orders: [{ name, history, meta }], skipped: [string] }}
+ */
+export function extractOrders(data, name = 'file') {
+  const orders = [];
+  const skipped = [];
+  const take = (h, meta, where) => {
+    const bad = orderFormatProblem(h);
+    if (bad) skipped.push(`${where}: ${bad}`);
+    else orders.push({ name: meta?.caseId ? `${name} · ${meta.caseId}` : name, history: h, meta: meta || null });
+  };
+  const fromCase = (c, i) => {
+    const h = c.order || c.history;
+    const meta = Object.fromEntries(Object.entries({ caseId: c.caseId || c.id, scenarioId: c.scenarioId || c.scenario, scenarioName: c.scenarioName || c.title, label: c.label }).filter(([, v]) => v != null && v !== '').map(([k, v]) => [k, String(v)]));
+    take(h, Object.keys(meta).length ? meta : null, `${name}, case ${c.caseId || i + 1}`);
+  };
+  const isCase = (x) => x && typeof x === 'object' && !Array.isArray(x) && !x.changeGroup && (x.order || x.history);
+  const list = (arr) => arr.forEach((x, i) => (isCase(x) ? fromCase(x, i) : take(x, null, `${name}, item ${i + 1}`)));
+  if (Array.isArray(data)) list(data);
+  else if (data && Array.isArray(data.cases)) list(data.cases);
+  else if (data && Array.isArray(data.orders)) list(data.orders);
+  else if (isCase(data)) fromCase(data, 0);
+  else take(data, null, name);
+  return { orders, skipped };
+}
+
 /** The order id, from the top level or the first version that names it. */
 export function orderIdOf(h) {
   if (h?.orderId) return String(h.orderId);

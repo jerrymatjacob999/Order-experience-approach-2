@@ -3,12 +3,12 @@
 
 import { PROVIDERS, DEFAULT_SETTINGS, EFFORTS, isLive, engineLabel, callModel, listModels, migrateSettings } from './llm.js';
 import { modelPicker } from './model-picker.js';
-import { orderFormatProblem, orderIdOf } from './orders.js';
+import { orderIdOf, extractOrders } from './orders.js';
 import { digestOrder, estimateTokens } from './digest.js';
 import { diffFrameworks, describeDiff, validateFramework, eventByCode, diffIsEmpty } from './framework.js';
 import { restoreNames } from './classifier.js';
 import { openItems } from './learning.js';
-import { MAX_DISCOVERY_ORDERS } from './discovery.js';
+import { selectForDiscovery, DISCOVERY_BUDGETS, DEFAULT_DISCOVERY_BUDGET } from './discovery.js';
 import * as wf from './workflow.js';
 import { createEvalView } from './eval-view.js';
 
@@ -137,28 +137,31 @@ function renderBanner() {
 
 // ------------------------------------------------------------------ view: discovery
 
-function ordersTable(list, kind) {
+function ordersTable(list, kind, sent = null) {
   if (!list.length) return '<p class="empty">No orders yet.</p>';
-  return `<table><thead><tr><th>Order</th><th class="num">Versions</th><th class="num">Changes</th><th class="num">≈ tokens</th><th></th></tr></thead><tbody>
-    ${list.map((o, i) => { const d = digestOf(o); return `<tr><td><b>${esc(d.orderId)}</b><br><span class="muted small">${esc(o.name)}</span></td><td class="num">${d.versionCount}</td><td class="num">${d.versions.reduce((n, v) => n + v.changes.length, 0)}</td><td class="num">${estimateTokens(d).toLocaleString()}</td><td><button class="link danger" data-action="remove-order" data-kind="${kind}" data-i="${i}">remove</button></td></tr>`; }).join('')}
-  </tbody></table>`;
+  const cases = list.some((o) => o.meta);
+  return `<div class="scroll"><table><thead><tr><th>Order</th>${cases ? '<th>Scenario</th><th>Label</th>' : ''}<th class="num">Versions</th><th class="num">Changes</th><th class="num">≈ tokens</th>${sent ? '<th>Sent</th>' : ''}<th></th></tr></thead><tbody>
+    ${list.map((o, i) => { const d = digestOf(o); return `<tr><td><b>${esc(o.meta?.caseId || d.orderId)}</b><br><span class="muted small">${esc(o.meta?.caseId ? d.orderId : o.name)}</span></td>${cases ? `<td class="small">${esc(o.meta?.scenarioName || o.meta?.scenarioId || '—')}</td><td class="small">${esc(o.meta?.label || '—')}</td>` : ''}<td class="num">${d.versionCount}</td><td class="num">${d.versions.reduce((n, v) => n + v.changes.length, 0)}</td><td class="num">${estimateTokens(d).toLocaleString()}</td>${sent ? `<td class="small">${sent.has(o) ? '✓' : '<span class="muted">not this run</span>'}</td>` : ''}<td><button class="link danger" data-action="remove-order" data-kind="${kind}" data-i="${i}">remove</button></td></tr>`; }).join('')}
+  </tbody></table></div>`;
 }
 
 function renderDiscover() {
   const act = wf.active(state);
-  const tokens = historical.reduce((n, o) => n + estimateTokens(digestOf(o)), 0);
+  const budget = state.discoveryBudget ?? DEFAULT_DISCOVERY_BUDGET;
+  const plan = historical.length ? selectForDiscovery(historical, { tokenBudget: budget }) : null;
+  const sent = plan ? new Set(plan.selected) : null;
+  const hasMeta = historical.some((o) => o.meta?.scenarioName || o.meta?.label);
   const d = state.discovery;
   $('view-discover').innerHTML = `<div class="cols">
     <div class="card">
       <h2>Historical order data</h2>
       <p class="muted">Give the Discovery LLM a set of order histories that cover different scenarios: smooth journeys, delays, cancellations, refunds, servicing problems. It learns the order structure and the events from them. Each order is reduced to a change digest (what changed in each version) and personal details are replaced before anything is sent.</p>
-      <div class="drop" data-drop="historical">Drop order JSON files here, or
+      <div class="drop" data-drop="historical">Drop order JSON files here (single orders, lists of orders, or a golden-set file with cases), or
         <button data-action="upload" data-target="historical">Upload JSON</button>
         <button data-action="samples" data-target="historical">Load the 5 sample orders</button>
         ${historical.length ? '<button class="ghost danger" data-action="clear-orders" data-kind="historical">Clear</button>' : ''}
       </div>
-      ${ordersTable(historical, 'historical')}
-      ${historical.length ? `<p class="muted small">About ${tokens.toLocaleString()} input tokens for discovery.${historical.length > MAX_DISCOVERY_ORDERS ? ` Only the first ${MAX_DISCOVERY_ORDERS} orders are sent in one discovery run.` : ''}</p>` : ''}
+      ${ordersTable(historical, 'historical', plan?.skipped ? sent : null)}
     </div>
     <div>
       <div class="card">
@@ -167,15 +170,21 @@ function renderDiscover() {
         <label>Anything the model should know (optional)
           <textarea id="disc-instructions" placeholder="e.g. Our policy threshold for a significant delay is 3 hours. Refunds are promised within 7 days. Weigh customer effort heavily.">${esc(state.discoveryInstructions || '')}</textarea>
         </label>
+        <div style="margin-top:10px">
+          <label>Input budget <select id="disc-budget">${DISCOVERY_BUDGETS.map((b) => `<option value="${b}" ${b === budget ? 'selected' : ''}>${b ? `${b / 1000}k tokens` : 'No limit'}</option>`).join('')}</select></label>
+          ${hasMeta ? `<label class="row small" style="flex-direction:row;align-items:center;gap:8px;margin-top:8px;color:var(--ink)" title="Only the scenario name and label are sent, never agreed scores or notes."><input type="checkbox" id="disc-hints" ${state.discoveryHints ? 'checked' : ''} style="width:auto"> Show the model each order's scenario name and label</label>` : '<span></span>'}
+        </div>
+        ${plan ? `<p class="small" style="margin-top:8px"><b>Plan:</b> ${plan.selected.length} of ${historical.length} orders, about ${plan.tokens.toLocaleString()} input tokens${plan.scenarios ? `, covering <b>${plan.scenariosCovered} of ${plan.scenarios}</b> scenarios` : ''}.${plan.skipped ? ` Orders are picked one per scenario first, then second examples, until the budget is used. Raise the budget to send more.` : ''}</p>` : ''}
+        ${hasMeta && state.discoveryHints ? '<p class="small muted">With the labels, the model learns what your team calls a failure. If you later evaluate on these same orders, the result will look better than on unseen orders.</p>' : ''}
         <div class="row" style="margin-top:10px">
-          <button class="llm" data-action="discover" ${dis(!historical.length || !ready('discovery'))}>Run discovery on ${historical.length} order${historical.length === 1 ? '' : 's'}</button>
+          <button class="llm" data-action="discover" ${dis(!plan?.selected.length || !ready('discovery'))}>Run discovery on ${plan?.selected.length || 0} order${plan?.selected.length === 1 ? '' : 's'}</button>
         </div>
         ${act ? `<p class="small muted">Framework v${act.version} stays in use. Discovery makes a new draft (v${Math.max(...state.frameworks.map((f) => f.version)) + 1}) that you review and approve.</p>` : ''}
         ${state.draft ? `<p class="small">Draft v${state.draft.version} is under review. Running discovery again replaces it.</p>` : ''}
       </div>
       ${d ? `<div class="card">
         <h2>Last discovery</h2>
-        <p class="small muted">${when(d.at)} · ${d.orderCount} orders · ${esc(d.model || '')}</p>
+        <p class="small muted">${when(d.at)} · ${d.orderCount} orders${d.scenarios ? ` · ${d.scenariosCovered} of ${d.scenarios} scenarios` : ''}${d.hints ? ' · with scenario names and labels' : ''} · ${esc(d.model || '')}</p>
         <p>${esc(d.rationale)}</p>
         ${d.openQuestions?.length ? `<h3>Questions for you</h3><ul>${d.openQuestions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
         ${state.draft ? '<button class="human" data-action="goto" data-view="framework">Review the draft framework →</button>' : ''}
@@ -465,13 +474,13 @@ function addOrders(target, items) {
   const list = target === 'historical' ? historical : toScore;
   let added = 0;
   const skipped = [];
+  const keyOf = (o) => o.meta?.caseId || orderIdOf(o.history);
   for (const { name, data } of items) {
-    for (const h of Array.isArray(data) ? data : [data]) {
-      const bad = orderFormatProblem(h);
-      if (bad) { skipped.push(`${name}: ${bad}`); continue; }
-      const id = orderIdOf(h);
-      const i = list.findIndex((o) => orderIdOf(o.history) === id);
-      if (i >= 0) list[i] = { name, history: h }; else list.push({ name, history: h });
+    const found = extractOrders(data, name);
+    skipped.push(...found.skipped);
+    for (const o of found.orders) {
+      const i = list.findIndex((x) => keyOf(x) === keyOf(o));
+      if (i >= 0) list[i] = o; else list.push(o);
       added++;
     }
   }
@@ -527,13 +536,13 @@ const actions = {
   settings: () => openSettings(),
   upload: (el) => { uploadTarget = el.dataset.target; $('file-input').value = ''; $('file-input').click(); },
   samples: (el) => run('Loading the sample orders…', () => loadSamples(el.dataset.target)),
-  'copy-historical': () => addOrders('toScore', historical.map((o) => ({ name: o.name, data: o.history }))),
+  'copy-historical': () => addOrders('toScore', historical.map((o) => ({ name: o.name, data: o.meta ? { ...o.meta, order: o.history } : o.history }))),
   'remove-order': (el) => { (el.dataset.kind === 'historical' ? historical : toScore).splice(Number(el.dataset.i), 1); saveOrders(); render(); },
   'clear-orders': (el) => { if (el.dataset.kind === 'historical') historical = []; else toScore = []; saveOrders(); render(); },
   discover: () => {
     state.discoveryInstructions = $('disc-instructions').value;
     run(`Discovery LLM is reading ${historical.length} orders…`, async () => {
-    commit(await wf.stepDiscover(state, settingsFor('discovery'), historical.map((o) => o.history), { instructions: state.discoveryInstructions }));
+    commit(await wf.stepDiscover(state, settingsFor('discovery'), historical, { instructions: state.discoveryInstructions, tokenBudget: state.discoveryBudget ?? DEFAULT_DISCOVERY_BUDGET, includeHints: !!state.discoveryHints && historical.some((o) => o.meta) }));
     viewVersion = null;
     view = 'framework';
     toast(`Draft framework v${state.draft.version} is ready for your review.`);
@@ -613,6 +622,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('mouseover', (e) => { if (view === 'evaluate') evalView.onHover(e); });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'queue-filter') { queueFilter = e.target.value; render(); return; }
+  if (e.target.id === 'disc-budget') { state.discoveryBudget = Number(e.target.value); saveState(); render(); return; }
+  if (e.target.id === 'disc-hints') { state.discoveryHints = e.target.checked; saveState(); render(); return; }
   if (view === 'evaluate' && evalView.onChange(e)) render();
 });
 document.addEventListener('input', (e) => {

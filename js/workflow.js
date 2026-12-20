@@ -35,7 +35,7 @@ export async function stepDiscover(state, settings, histories, opts = {}) {
   return {
     ...state,
     draft: out.framework,
-    discovery: { rationale: out.rationale, openQuestions: out.openQuestions, orderCount: histories.length - out.skipped, skipped: out.skipped, model: out.model, at: new Date().toISOString() },
+    discovery: { rationale: out.rationale, openQuestions: out.openQuestions, orderCount: out.sent, skipped: out.skipped, scenarios: out.scenarios, scenariosCovered: out.scenariosCovered, hints: !!opts.includeHints, model: out.model, at: new Date().toISOString() },
     reviewLog: [],
     lastUsage: out.usage,
   };

@@ -3,7 +3,8 @@
 // (default ./workspace/state.json), so you can discover, review, approve, score and evolve
 // in separate runs, and keep the file under version control.
 //
-//   node cli/oes.mjs discover samples/*.json [--instructions "…"]
+//   node cli/oes.mjs discover samples/*.json [--instructions "…"] [--budget 120000|0] [--hints]
+//     (files may hold one order, a list of orders, or a golden-set file with cases)
 //   node cli/oes.mjs show [--draft]
 //   node cli/oes.mjs refine "Delays over 3 hours should cost 15 points"
 //   node cli/oes.mjs approve [--summary "…"]
@@ -25,7 +26,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROVIDERS, DEFAULT_SETTINGS, engineLabel } from '../js/llm.js';
-import { orderFormatProblem } from '../js/orders.js';
+import { extractOrders } from '../js/orders.js';
+import { selectForDiscovery, DEFAULT_DISCOVERY_BUDGET } from '../js/discovery.js';
 import { describeDiff, diffFrameworks, frameworkForPrompt } from '../js/framework.js';
 import { openItems } from '../js/learning.js';
 import * as wf from '../js/workflow.js';
@@ -65,10 +67,9 @@ function readOrders(files) {
   for (const f of files) {
     let data;
     try { data = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.warn(`Skipped ${f}: ${e.message}`); continue; }
-    for (const h of Array.isArray(data) ? data : [data]) {
-      const bad = orderFormatProblem(h);
-      if (bad) console.warn(`Skipped ${f}: ${bad}`); else out.push(h);
-    }
+    const found = extractOrders(data, path.basename(f));
+    for (const msg of found.skipped) console.warn(`Skipped ${msg}`);
+    out.push(...found.orders);
   }
   if (!out.length) die('No readable orders.');
   return out;
@@ -94,8 +95,12 @@ async function main() {
     case 'discover': {
       const orders = readOrders(pos);
       const settings = settingsFor('discovery');
-      console.log(`Discovering a framework from ${orders.length} orders with ${engineLabel(settings)}…`);
-      s = await wf.stepDiscover(s, settings, orders, { instructions: flags.instructions || '' });
+      const tokenBudget = flags.budget !== undefined ? Number(flags.budget) : DEFAULT_DISCOVERY_BUDGET;
+      if (!Number.isFinite(tokenBudget) || tokenBudget < 0) die('--budget must be a number of tokens (0 for no limit).');
+      const plan = selectForDiscovery(orders, { tokenBudget });
+      console.log(`Discovering a framework from ${plan.selected.length} of ${orders.length} orders (about ${plan.tokens.toLocaleString()} tokens${plan.scenarios ? `, ${plan.scenariosCovered} of ${plan.scenarios} scenarios` : ''}${flags.hints ? ', with scenario names and labels' : ''}) with ${engineLabel(settings)}…`);
+      if (plan.skipped) console.log(`  ${plan.skipped} orders left out to stay within the budget. Use --budget 0 to send all.`);
+      s = await wf.stepDiscover(s, settings, orders, { instructions: flags.instructions || '', tokenBudget, includeHints: !!flags.hints });
       save(s);
       printFramework(s.draft);
       console.log(`\nRationale: ${s.discovery.rationale}`);
@@ -145,7 +150,7 @@ async function main() {
       const settings = settingsFor('classifier');
       const fw = wf.active(s) || die('Approve a framework first.');
       console.log(`Scoring ${orders.length} orders with framework v${fw.version} and ${engineLabel(settings)}…`);
-      for (const h of orders) {
+      for (const { history: h } of orders) {
         try {
           s = await wf.stepScore(s, settings, h);
           save(s);

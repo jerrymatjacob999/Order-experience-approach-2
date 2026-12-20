@@ -75,9 +75,10 @@ Do this:
 
 Passenger names, e-mails and order numbers are replaced by placeholders. Call submit_framework with the result.`;
 
-export function discoveryUserMessage(digests, { instructions = '' } = {}) {
+export function discoveryUserMessage(digests, { instructions = '', hints = false } = {}) {
+  const head = (d) => `${d.orderId} (${d.versionCount} versions)${d.hint ? ` — reviewer's scenario: ${JSON.stringify(d.hint.scenario)}${d.hint.label ? `, label: ${d.hint.label}` : ''}` : ''}`;
   return `HISTORICAL ORDERS (${digests.length}), as change digests:
-${digests.map((d) => `\n### ${d.orderId} (${d.versionCount} versions)\n${JSON.stringify(d.versions)}`).join('\n')}
+${hints ? `Each order is tagged with the reviewer's scenario name and label (for example FAILURE, AT_RISK, CONTROL). Use them to understand what the reviewer considers a failure and to group scenarios, but define every event from the order data itself, so the classifier can recognise it on orders that carry no tag.\n` : ''}${digests.map((d) => `\n### ${head(d)}\n${JSON.stringify(d.versions)}`).join('\n')}
 ${instructions ? `\nINSTRUCTIONS FROM THE REVIEWER\n${instructions}\n` : ''}
 Design the framework now.`;
 }
